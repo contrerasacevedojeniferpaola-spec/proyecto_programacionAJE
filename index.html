@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Cuidado del Medio Ambiente</title>
+<style>
+  body {
+    font-family: Arial;
+    background: #eaf6ec;
+    margin: 0;
+  }
+  nav {
+    background: #2d6a4f;
+    padding: 15px;
+    text-align: center;
+  }
+  nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+  }
+  h1, h2 {
+    color: #2d6a4f;
+    text-align: center;
+  }
+  .inicio {
+    text-align: center;
+    padding: 60px 20px;
+    background: #b7e4c7;
+  }
+  .seccion {
+    padding: 30px 20px;
+    max-width: 800px;
+    margin: auto;
+  }
+  .caja {
+    background: white;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+  }
+  #detalle {
+    display: none;
+    background: #d8f3dc;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 10px;
+  }
+
+  /* Galeria igual a la anterior */
+  .galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+  }
+  .imagen-contenedor {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    height: 250px;
+  }
+  .imagen-contenedor img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.5s ease;
+  }
+  .img-hover {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+  }
+  .imagen-contenedor:hover .img-hover {
+    opacity: 1;
+  }
+
+  form {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+  }
+  input, textarea {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+  }
+  button {
+    background: #2d6a4f;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  footer {
+    background: #2d6a4f;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<nav>
+  <b style="color:white;">proyecto A.J.E</b><br>
+  <a href="#inicio">Inicio</a>
+  <a href="#quienes">Quienes Somos</a>
+  <a href="#temas">Temas</a>
+  <a href="#galeria">Galeria</a>
+  <a href="#contacto">Contacto</a>
+</nav>
+<div id="inicio" class="inicio">
+  <h1>Cuida nuestro planeta!</h1>
+  <p>Pequenas acciones, grandes cambios. Unete a nosotros para proteger nuestro hogar.</p>
+  <button onclick="saludo()">Comenzar!</button>
+  <p id="mensaje"></p>
+</div>
+<div id="quienes" class="seccion">
+  <h2>Quienes Somos?</h2>
+  <p>Somos un grupo de estudiantes comprometidos con el cuidado del medio ambiente. Nuestro objetivo es concientizar a mas personas sobre la importancia de proteger nuestro planeta.</p>
+  <ul>
+    <li>Promovemos el reciclaje</li>
+    <li>Ahorramos agua y energia</li>
+    <li>Protegemos nuestra naturaleza</li>
+  </ul>
+</div>
+<div id="temas" class="seccion">
+  <h2>Temas de Importancia</h2>
+  <p>Haz clic en cada tema para ver mas informacion:</p>
+  <div class="caja" onclick="ver('El reciclaje es volver a usar los desechos como papel, plastico, vidrio y metal para hacer productos nuevos, en vez de tirarlos. Ejemplos: botellas de plastico a playeras nuevas, papel usado a libretas nuevas.')">
+    <b>Reciclaje</b><br>Transformamos desechos en nuevos productos.
+  </div>
+  <div class="caja" onclick="ver('El ahorro de agua es usar solo el agua que necesitamos y no desperdiciarla. Ejemplos: cerrar la llave mientras te cepillas, banarte en menos tiempo, arreglar las llaves que gotean.')">
+    <b>Ahorro de Agua</b><br>Cada gota cuenta para el futuro.
+  </div>
+  <div class="caja" onclick="ver('El ahorro de energia es usar solo la luz que necesitamos. Ejemplos: apagar las luces cuando sales, desconectar el cargador, usar focos ahorradores y aprovechar la luz del sol.')">
+    <b>Ahorro de Energia</b><br>Menos consumo, mas vida.
+  </div>
+  <div class="caja" onclick="ver('Cuidar el planeta es reciclar papel, plastico, vidrio y metal para hacer cosas nuevas, ahorrar agua cerrando la llave y banandote rapido, ahorrar energia apagando la luz y desconectando lo que no usas, y no contaminar el aire, el agua y la tierra con basura, humo y quimicos, porque si no lo cuidamos nos enfermamos los pulmones, se dana el agua que tomamos, se mueren los animales y las plantas y el planeta se calienta mas, por eso debemos tirar la basura en su lugar, usar menos plastico, no quemar basura y caminar o usar bici en vez del carro.')">
+    <b>Contaminacion</b><br>Conoce como afecta y como reducirla.
+  </div>
+  <div id="detalle"></div>
+</div>
+<div id="galeria" class="seccion">
+  <h2>Galeria de Imagenes</h2>
+  <p style="text-align:center;">Pasa el cursor sobre las imagenes para ver el cambio</p>
+  <div class="galeria-grid">
+    <div class="imagen-contenedor">
+      <img src="bosque1.avif" alt="Bosque sano">
+      <img src="bosque2.jpg" alt="Bosque danado" class="img-hover">
+    </div>
+    <div class="imagen-contenedor">
+      <img src="naturalezaviva1.webp" alt="Naturaleza viva">
+      <img src="naturalezadañada2.jpeg" alt="Naturaleza danada" class="img-hover">
+    </div>
+    <div class="imagen-contenedor">
+      <img src="agua1.webp" alt="Agua limpia">
+      <img src="agua2.avif" alt="Agua contaminada" class="img-hover">
+    </div>
+  </div>
+</div>
+<div id="contacto" class="seccion">
+  <h2>Contactanos</h2>
+  <p>Tienes dudas o sugerencias? Escribenos!</p>
+  <form onsubmit="enviar(event)">
+    <label>Tu nombre:</label>
+    <input type="text" id="nombre" placeholder="Escribe tu nombre">
+    <label>Tu correo:</label>
+    <input type="email" id="correo" placeholder="ejemplo@correo.com">
+    <label>Tu mensaje:</label>
+    <textarea id="mensaje2" rows="4" placeholder="Escribe aqui tu mensaje..."></textarea>
+    <button>Enviar mensaje</button>
+  </form>
+  <p id="respuesta"></p>
+</div>
+
+<div id="explicacion" class="seccion">
+  <h2>Como Funciona Este Codigo? Te explico!</h2>
+  <p style="text-align:center;">Oigan, esta pagina la hice con 3 cosas que trabajan juntas, 
+    y neta no esta tan dificil como parece, miren:</p>
+
+  <div class="caja">
+    <b>1. HTML - O sea, la estructura</b><br>
+    Es como el esqueleto de la pagina. Aqui puse todo lo que se ve: el menu, los titulos, 
+    las secciones y el formulario.<br>
+    Por ejemplo, cada parte tiene su id como id="temas", y por eso cuando le picas en el menu 
+    te lleva directito a esa parte.
+  </div>
+
+  <div class="caja">
+    <b>2. CSS - O sea, lo bonito</b><br>
+    Esto es lo que le da el color, esta dentro de style. Yo le puse los verdes, 
+    los bordes redonditos y que se vea en cuadritos.<br>
+    Por ejemplo, .caja es lo que hace que las tarjetitas se vean 
+    blancas y bonitas, y .inicio es el fondo verde clarito de arriba.
+  </div>
+
+  <div class="caja">
+    <b>3. JavaScript - O sea, lo que hace que funcione</b><br>
+    Este es como el cerebro, esta dentro de script. Es lo que hace que pase algo cuando le picas.<br>
+    Por ejemplo, saludo() es lo que muestra el mensajito de gracias, 
+    ver(texto) es lo que muestra la info cuando le picas a un tema, 
+    y enviar() checa que si hayas puesto tu nombre en el formulario.
+  </div>
+
+  <div class="caja">
+    <b>4. La galeria, mi parte fav</b><br>
+    Aqui puse 2 fotos una encima de otra. La de abajo es la bonita y la de arriba esta escondida con opacity: 0. 
+    Cuando pasas el mouse, con :hover cambia a opacity: 1 y se ve la foto de como se ve danado. 
+    Esta super padre el cambio, no?
+  </div>
+
+  <div class="caja">
+    <b>5. El menu</b><br>
+    El menu de arriba tiene links como href="#temas". Cuando le picas, 
+    la pagina baja solita hasta esa parte porque el id es el mismo. Asi de facil.
+  </div>
+
+  <p style="text-align:center;">Y ya, eso es todo! En serio si le entiendes poquito a cada parte, 
+    ya puedes crear tu propia pagina.</p>
+</div>
+
+<footer>
+  <p>Proyecto Escolar - Cuidado del Medio Ambiente</p>
+</footer>
+<script>
+  function saludo() {
+    document.getElementById("mensaje").innerHTML = "Gracias por interesarte en cuidar el planeta!";
+  }
+  function ver(texto) {
+    var caja = document.getElementById("detalle");
+    caja.innerHTML = texto;
+    caja.style.display = "block";
+  }
+  function enviar(e) {
+    e.preventDefault();
+    var nombre = document.getElementById("nombre").value;
+    if (nombre == "") {
+      document.getElementById("respuesta").innerHTML = "Por favor escribe tu nombre.";
+    } else {
+      document.getElementById("respuesta").innerHTML = "Gracias " + nombre + ", tu mensaje se envio correctamente.";
+    }
+  }
+</script>
+</body>
+</html>
